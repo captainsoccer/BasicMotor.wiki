@@ -50,6 +50,22 @@ You can add MotorUtils to your robot project using the WPILib Vendor Library Ins
 
 ---
 
+### 🔧 Post Installation
+
+To ensure MotorUtils works its magic, you’ll need to call its periodic update method in your robot’s main loop. Don’t worry—it’s super easy!
+
+**In your `Robot.java`, add the following inside your already-existing `robotPeriodic()` method, right after the `CommandScheduler.getInstance().run();` line:**
+
+```java
+@Override
+public void robotPeriodic() {
+    CommandScheduler.getInstance().run();
+    MotorManager.getInstance().periodic();
+}
+```
+
+---
+
 ## 🌟 Helpful Tips
 
 - **Stay up to date:** Always use the latest vendor JSON link from the [MotorUtils GitHub Pages](https://captainsoccer.github.io/MotorUtils/).
