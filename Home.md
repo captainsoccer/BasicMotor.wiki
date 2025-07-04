@@ -63,4 +63,4 @@ Check out the rest of the wiki for:
 
 ---
 
-> _Empowering FRC teams to focus on what matters: building and competing with great robots!_
+> _Empowering programming teams to focus on what really matters!
