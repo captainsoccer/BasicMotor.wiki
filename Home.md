@@ -22,7 +22,6 @@
 - 🖥️ **Robust simulation control** for testing robot code without hardware
 - 📊 **Built-in logging with Advantage Kit** for better debugging and analysis
 - 🎛️ **Supports both on-motor and on-Rio PID controllers**
-- 🔐 **Implements common FRC motor control patterns and safety checks**
 - ✂️ **Reduces boilerplate** in robot projects
 - 📝 **Improves code clarity and consistency** throughout the FRC season
 
