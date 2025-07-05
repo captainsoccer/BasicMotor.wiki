@@ -108,7 +108,9 @@ Stores parameters for simulating motor/system behavior.
 
 ### 7. 🛠️ Specific Motor Configs
 
-Some motors need even more—like current limits or external encoders. Use derived config classes for advanced/specialized needs!
+Not all motors are the same—some handle features like current limits and external encoders in different ways. As a result, MotorUtils includes configuration options that are specific to each motor type.
+
+For more information about configuring individual motor types, please refer to their respective wiki pages.
 
 ---
 
