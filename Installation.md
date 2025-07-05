@@ -26,7 +26,8 @@ You can add MotorUtils to your robot project using the WPILib Vendor Library Ins
 ### 🟢 Option 1: WPILib Vendor Library Installer (Online)
 
 1. **Get the Vendor JSON:**  
-   Go to the [MotorUtils GitHub Pages site](https://captainsoccer.github.io/MotorUtils/BasicMotor.json) and copy the Vendor JSON URL.
+   Copy the link to the latest version of the library.
+   ```https://captainsoccer.github.io/MotorUtils/BasicMotor.json```
 
 2. **Install in WPILib:**  
    - Open your WPILib project.
