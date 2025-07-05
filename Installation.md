@@ -26,7 +26,7 @@ You can add MotorUtils to your robot project using the WPILib Vendor Library Ins
 ### 🟢 Option 1: WPILib Vendor Library Installer (Online)
 
 1. **Get the Vendor JSON:**  
-   Go to the [MotorUtils GitHub Pages site](https://captainsoccer.github.io/MotorUtils/) and copy the Vendor JSON URL.
+   Go to the [MotorUtils GitHub Pages site](https://captainsoccer.github.io/MotorUtils/BasicMotor.json) and copy the Vendor JSON URL.
 
 2. **Install in WPILib:**  
    - Open your WPILib project.
@@ -68,7 +68,7 @@ public void robotPeriodic() {
 
 ## 🌟 Helpful Tips
 
-- **Stay up to date:** Always use the latest vendor JSON link from the [MotorUtils GitHub Pages](https://captainsoccer.github.io/MotorUtils/).
+- **Stay up to date:** Always use the latest vendor JSON link from the [MotorUtils GitHub Pages](https://captainsoccer.github.io/MotorUtils/BasicMotor.json).
 - **Need help?** If you run into issues, open an [issue](https://github.com/captainsoccer/MotorUtils/issues) or check our [Troubleshooting](./Troubleshooting) wiki page.
 - **Feedback welcome!** Contributions and suggestions are encouraged—let’s make MotorUtils awesome together!
 
