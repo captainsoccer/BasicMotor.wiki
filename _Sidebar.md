@@ -20,14 +20,5 @@
 
 ---
 
-<div align="center">
-
-> *“Simplicity is the soul of efficiency.”*  
-> <sub>—Austin Freeman</sub>
-
-</div>
-
----
-
 **Tip:**  
 Need help or want to contribute? Check out the [Issues](https://github.com/captainsoccer/MotorUtils/issues) page!
