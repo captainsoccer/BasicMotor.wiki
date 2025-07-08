@@ -44,6 +44,7 @@ You can command your `BasicMotor` in two main ways:
 
 - Directly access the controller using `getController()`
 - Use the `setReference()` function, which forwards the command to the controller
+- if using a dumb control method, use `setVoltage()` or `setPrecentOutput()` to make your code more readable
 
 To learn more about reference types, check the [Controller Wiki](link-to-controller-wiki) page.
 
