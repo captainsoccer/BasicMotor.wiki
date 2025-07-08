@@ -19,6 +19,3 @@
 - ### [⚙️ Configuration](https://github.com/captainsoccer/MotorUtils/wiki/Configuration)
 
 ---
-
-**Tip:**  
-Need help or want to contribute? Check out the [Issues](https://github.com/captainsoccer/MotorUtils/issues) page!
