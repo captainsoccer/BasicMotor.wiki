@@ -19,5 +19,5 @@
 - ### [⚙️ Configuration](https://github.com/captainsoccer/MotorUtils/wiki/Configuration)
 
 ---
-## API Overview
--### [Advanced Usage of the Basic Motor](
+## 🧠 Advanced Usage
+- ### [⚡ More On the Basic Motor](https://github.com/captainsoccer/MotorUtils/wiki/Advanced-Usage-of-Basic-Motor)
