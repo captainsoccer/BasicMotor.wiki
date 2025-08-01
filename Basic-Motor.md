@@ -7,23 +7,27 @@ Whether you're building a simple drive or an advanced mechanism, this is where i
 
 ## 🏗️ Foundation for Every Motor
 
-The `BasicMotor` class is the cornerstone for all motor types in MotorUtils. By inheriting from this flexible and extensible base, every motor in your project gains:
+The BasicMotor class is the parent class of each implementation of different motors.
+It holds the essentials such as: measurement sources, motor controller (pid, constraints and more) and the periodic functions.
+use this class when stating the type of your motor for easier abstraction between motors.
+The BasicMotor class offers the following features: 
 
-- A consistent and robust interface  
-- Out-of-the-box support for configuration management  
-- Built-in sensor and measurement handling  
+- A simple interface
+- Support for simple configuration class
+- Support for using external measurement sources
+- Multi threading for automatic sensor data retrieving and updating.
+-   
 - Effortless reference setting for advanced control  
 
-Building your own motor type? Extend `BasicMotor` and unlock a world of possibilities!
+The motor controller you are using doesn't exist? check the [making your own motor wiki page](https://github.com/captainsoccer/MotorUtils/wiki/Making-Your-Own-Motor-Class)
 
 ---
 
 ## ⚙️ Effortless Configuration with Config Class
 
-One line of code = one powerful motor.  
-With support for a configuration class, you can separate your setup from your logic—keeping your code clean and maintainable.
+Using the configuration class you can initialize every aspect of the motor using only the constructor.
 
-> 💡 **Tip:** Store your configuration in a dedicated file or class for maximum reusability.
+> 💡 **Tip:** Store your configuration in a constants file for the best coding practices.
 
 **Example: Instantiating a Motor with External Configuration**
 ```java
@@ -43,8 +47,8 @@ Need more info? Check out the [Configuration Class](https://github.com/captainso
 You can command your `BasicMotor` in two main ways:
 
 - Directly access the controller using `getController()`
-- Use the `setReference()` function, which forwards the command to the controller
-- if using a dumb control method, use `setVoltage()` or `setPrecentOutput()` to make your code more readable
+- Use the `setConrol()` function, which forwards the command to the controller
+- if using a open loop control method, use `setVoltage()` or `setPrecentOutput()` to make your code more simpler.
 
 To learn more about reference types, check the [Controller Wiki](link-to-controller-wiki) page.
 
