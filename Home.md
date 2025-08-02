@@ -1,69 +1,59 @@
-# 🚀 MotorUtils
+# 🛠️ BasicMotor
+> ⚠️ **This wiki is still in progress. Information may be incomplete or subject to change.**
 
-> _A toolkit for FRC teams to simplify and power up your motor control code_
+Welcome to **BasicMotor** - a lightweight, beginner-friendly Java library for working with **brushless motors** in the **FIRST Robotics Competition (FRC)**. Whether you're building a test robot or simplifying your drivetrain code, BasicMotor helps you control motors with clean, readable syntax and minimal setup.
 
+## What is BasicMotor?
 
-> ⚠️ _This Wiki is still under construction, please excuse any mistakes or missing pages_
+`BasicMotor` is designed to simplify motor control in FRC robot code. It wraps a few of the most common **brushless motor controllers** under a unified, intuitive interface - helping teams reduce boilerplate and focus on behavior. It's great for prototyping, demos, training, and test bots, and helps teams avoid getting locked into complex vendor-specific APIs.
 
----
+## Why Use BasicMotor?
 
-## 🎯 Purpose
+- Provides a clean and consistent API that's easy to learn and teach  
+- Allows switching between TalonFX, Spark MAX, and Spark Flex with minimal code changes  
+- Automatically logs key data to [AdvantageKit](https://docs.advantagekit.org/) with no extra setup  
+- Uses multithreading for improved performance and synchronized data updates  
+- Supports simulation motors for easier testing without hardware
 
-**MotorUtils** is a Java library designed **specifically for use in FIRST Robotics Competition (FRC) robot code**. Its primary goal is to provide FRC teams with reusable, reliable, and easy-to-understand utilities for controlling and managing motors within the unique context of FRC robotics.
+## Installation
 
-- **Intended for Brushless Motors:**  
-  Designed to work seamlessly with the brushless motors and motor controllers most commonly used in FRC, providing advanced control features tailored for these platforms.
+Before installing **BasicMotor**, you must install the following dependencies:
 
-> ⚠️ _This library is not intended for general robotics or industrial automation; it is focused on the needs, patterns, and hardware commonly encountered in FRC teams._
+- [AdvantageKit](https://docs.advantagekit.org/getting-started/installation)  
+- [CTRE Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/docs/installation/installation-frc.html)  
+- [REVLib](https://docs.revrobotics.com/revlib/install#c++-and-java-installation)
 
----
+Once those are installed, add BasicMotor using the steps below:
 
-## 💡 Why MotorUtils?
+1. In **VS Code**, open the command palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) and select:
 
-- 🧩 **Simpler, more intuitive abstractions** for FRC motor control
-- 🔄 **Seamless switching** between different motor types and controllers
-- 🖥️ **Robust simulation control** for testing robot code without hardware
-- 📊 **Built-in logging with Advantage Kit** for better debugging and analysis
-- 🎛️ **Supports both on-motor and on-Rio PID controllers**
-- ✂️ **Reduces boilerplate** in robot projects
-- 📝 **Improves code clarity and consistency** throughout the FRC season
-
----
-
-## ✨ Key Features
-
-- **Abstraction & Simplification:**  
-  Streamlines motor control APIs, allowing teams to focus on _high-level control and control theory_ rather than low-level vendor APIs.
-
-- **On-Rio PID Controller:**  
-  Offers full control over every aspect of the control loop, with the flexibility to use external data sources.
-
-- **Advanced Feedforward Control:**  
-  Integrates advanced feedforward algorithms to enhance performance and accuracy in motor systems.
-
-- **Motion Profiling on the Rio:**  
-  Enables flexible and easy-to-use trajectory and movement planning _directly on the RoboRIO_.
-
-- **Comprehensive Disable/Enable Handling:**  
-  Ensures safe and predictable motor behavior during robot operation and field events.
-
-- **Tuning Constants with NetworkTables:**  
-  Supports _real-time adjustment_ of PID and control parameters via NetworkTables, making tuning fast and easy.
-
-- **Simulation Control:**  
-  Allows teams to develop and test robot code in simulation, reducing hardware dependency and speeding up iteration.
+`WPILib: Manage Vendor Libraries → Install new library (online)`
 
 
----
+2. Paste this URL into the dialog:
 
-## 📚 Explore Further
+`https://captainsoccer.github.io/BasicMotor/BasicMotor.json`
 
-Check out the rest of the wiki for:
 
-- Guides and tutorials
-- API references
-- Example usage tailored to FRC development
+3. Click OK. The library will be added to your project and automatically managed by Gradle.
 
----
+## Supported Motor Controllers
 
-> _Empowering programming teams to focus on what really matters!
+BasicMotor currently supports the following **brushless motor controllers**:
+
+- Talon FX (CTRE Phoenix 6)  
+- Spark MAX (REV Robotics)  
+- Spark Flex (REV Robotics)
+
+> Support for additional brushless controllers may be added in future versions.
+> If you’d like to add support for a different motor controller, see the [Implementing Your Own Controller](Implementing-Your-Own-Controller) guide or open an issue with your request.
+
+## Example Projects
+
+The following example projects demonstrate how to use BasicMotor in real robot subsystems:
+
+- **`swerve_example`** – Implements a swerve drive using BasicMotor for each module  
+- **`tank_example`** – A classic tank drive robot with two sides powered by BasicMotor  
+- **`flywheel_example`** – A flywheel shooter controlled and logged via BasicMotor
+
+> Visit the [Examples](Examples) page for full code and setup instructions.
