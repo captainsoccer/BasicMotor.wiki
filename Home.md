@@ -37,6 +37,16 @@ Once those are installed, add BasicMotor using the steps below:
 
 3. Click OK. The library will be added to your project and automatically managed by Gradle.
 
+4. Add the following code to your `robotPeriodic()` In Robot.java:
+```java
+ @Override
+  public void robotPeriodic() {
+    CommandScheduler.getInstance().run();
+    MotorManager.getInstance().periodic();
+  }
+```
+> The motor manger should be run after the command scheduler, not before.
+
 ## Supported Motor Controllers
 
 BasicMotor currently supports the following **brushless motor controllers**:
