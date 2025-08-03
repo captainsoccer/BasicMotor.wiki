@@ -15,6 +15,17 @@ Welcome to **BasicMotor** - a lightweight, beginner-friendly Java library for wo
 - Uses multithreading for improved performance and synchronized data updates  
 - Supports simulation motors for easier testing without hardware
 
+## Supported Motor Controllers
+
+BasicMotor currently supports the following **brushless motor controllers**:
+
+- Talon FX (CTRE Phoenix 6)  
+- Spark MAX (REV Robotics)  
+- Spark Flex (REV Robotics)
+
+> Support for additional brushless controllers may be added in future versions.
+> If you’d like to add support for a different motor controller, see the [Implementing Your Own Controller](Implementing-Your-Own-Controller) guide or open an issue with your request.
+
 ## Installation
 
 Before installing **BasicMotor**, you must install the following dependencies:
@@ -46,17 +57,6 @@ Once those are installed, add BasicMotor using the steps below:
   }
 ```
 > The motor manger should be run after the command scheduler, not before.
-
-## Supported Motor Controllers
-
-BasicMotor currently supports the following **brushless motor controllers**:
-
-- Talon FX (CTRE Phoenix 6)  
-- Spark MAX (REV Robotics)  
-- Spark Flex (REV Robotics)
-
-> Support for additional brushless controllers may be added in future versions.
-> If you’d like to add support for a different motor controller, see the [Implementing Your Own Controller](Implementing-Your-Own-Controller) guide or open an issue with your request.
 
 ## Example Projects
 
