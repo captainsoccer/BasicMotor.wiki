@@ -67,3 +67,7 @@ The following example projects demonstrate how to use BasicMotor in real robot s
 - **`flywheel_example`** – A flywheel shooter controlled and logged via BasicMotor
 
 > Visit the [Examples](Examples) page for full code and setup instructions.
+
+## Next Steps
+
+To learn how to create and configure motors in your robot code, head over to the [Usage](https://github.com/captainsoccer/BasicMotor/wiki/Usage) page for setup instructions, code examples, and best practices.
