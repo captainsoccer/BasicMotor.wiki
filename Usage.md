@@ -58,9 +58,10 @@ Controls the motor’s closed-loop behavior:
 
 Used when combining closed-loop control with a feedforward model:
 
-- `kS`, `kV`, `kA`: Static, velocity, and acceleration gains for voltage feedforward  
-- `unitPerRotation`: Scaling factor for physical units (e.g., meters per rev)  
-- `maxVoltage`: Nominal max voltage (usually 12V)
+- `simpleFeedForward`: A voltage feed forward that is always added to the motor output (volts)
+- `frictionFeedForward`: A voltage feed forward that is always added in the direction of travel (volts)
+- `setpointFeedForward`: A feed forward that is multiplied by the setpoint of the closed loop controller to get the voltage to add, usually used when using a velocity closed loop (volts per unit of control)
+- `customFeedForward`: A function that the user creates that takes the setpoint of the closed loop controller and returns the voltage to apply (input is units of control output is volts)
 
 ---
 
