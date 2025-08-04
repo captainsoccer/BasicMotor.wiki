@@ -65,25 +65,30 @@ Used when combining closed-loop control with a feedforward model:
 
 ---
 
-### `constraintsConfig` – Motion Constraints
+### `constraintsConfig` – Motor constraints
 
-Optional velocity/acceleration limits used by motion profiling:
+Used when the motor has hard limits, need to limits it's power output and more.
 
-- `maxVelocity`: Max velocity in your chosen units  
-- `maxAcceleration`: Max acceleration  
-- `maxDeceleration`: Optional deceleration limit
-
----
-
-### `profileConfig` – Control Mode & Profiles
-
-Controls how the motor behaves by default when commanded:
-
-- `defaultControlMode`: Open loop, velocity, position, etc.  
-- `slot`: Control slot used for selected PID profile  
-- `profileName`: Optional profile identifier for logging/debugging
+- `constraintType`: The type of constraint to apply. Can be None, Limited (soft limits) or continuous (circle wrap around).
+- `maxValue`: The max value of the constraint, if using soft limits this will be the max position of the motor, if using continuous it will be the highest number it will reach before going back to the min Value (position units)
+- `minValue`: The min value of the constraint, if using soft limits this will be the min position of the motor, if using continuous it will be the smallest number it will reach before rounding back to the max value (can be negative) (position units)
+- `maxOutput`: The maximum output of the motor (in volts)
+- `minOutput`: The minimum (smallest) output of the motor (in volts) (will be negative).
+- `voltageDeadband`: The minimum absolute voltage the motor needs to apply, if the absolute value is below this value, the motor will not output any force (in volts)
 
 ---
 
-You can mix and match these configurations to match your use case — whether you're controlling a simple intake or a fully profiled drivetrain.
+### `profileConfig` – Motion profiling
+
+This config will enable motion profiling for the motor, useful for getting smoother movement out of the motor.
+
+- `maximumMeasurementVelocity`: The maximum velocity of the control mode, this will limit the rate of change of the control mode.
+If using position control, this will be the cruise velocity of the motor (max velocity while getting to the target position).
+- `maximumMeasurementAcceleration`: The maximum acceleration of the control mode, this will limit the second order rate of change of the control mode. If using position control this will be the maximum acceleration of the motor.
+
+When using Velocity control mode, the max velocity will be acceleration and the max acceleration will be jerk.
+
+---
+
+### The `simulationConfig` is covered in the [Simulation wiki page](https://github.com/captainsoccer/BasicMotor/).
 
