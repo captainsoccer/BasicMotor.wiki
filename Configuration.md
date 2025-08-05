@@ -1,141 +1,116 @@
-# ✨ BasicMotorConfig
+# Configuration
 
-The `BasicMotorConfig` class is your all-in-one configuration hub for motor controllers. By bundling both essential and advanced settings, it ensures every motor in your system is initialized, tuned, and managed with ease and flexibility. Use this class for most general cases—when your needs get more complex, just extend it!
+The BasicMotor configuration system allows you to customize motor behavior before initialization. Each motor type has its own configuration class (e.g., `BasicTalonFXConfig`, `BasicSparkMaxConfig`), and while they share a common base, different motors expose different configuration options based on their hardware features and supported firmware.
 
----
+For example, both the Spark Max and flex and the TalonFX motor controller offer current limits configuration in their own configuration.
 
-## 🎯 Purpose
+To keep configuration readable and organized, settings are grouped into logical sections:
 
-- **Centralizes** all configuration options for a motor controller in a single, easy-to-use class.
-- **Simplifies** initialization and management of motor controllers.
-- **Supports** key features: PID, feedforward, safety constraints, motion profiling, and simulation.
+- `motorConfig`: for hardware setup like ID, inversion, brake mode, gear ratio and more
+- `pidConfig`: for closed-loop control gains  (PID)
+- `feedForwardConfig`: for open-loop control gains (different feed forwards)
+- `constraintsConfig`: for limiting the motor like soft limits, voltage limits and more
+- `profileConfig`: for setting a motion profile for the motor
+- `simulationConfig`: for simulation the motor using the DCMotorSim class
 
----
-
-## 🧩 Structure Overview
-
-`BasicMotorConfig` is composed of several focused sub-configurations, each handling a specific facet of your motor setup:
-
----
-
-### 1. ⚙️ `MotorConfig`
-
-**What it does:**  
-Captures the minimum info needed to identify and operate a motor.
-
-**Key Fields:**  
-- `id` – Motor controller CAN/ID.
-- `name` – Friendly name for logs/dashboards.
-- `gearRatio` – Motor-to-mechanism ratio.
-- `unitConversion` – Convert default units (rotations) to meters/degrees/radians.
-- `inverted` – Sets positive direction; default is counterclockwise (top-down view).
-- `location` – Where PID runs (`roborio` or motor controller).
-- `motorType` – Motor model (for simulation/torque calculations).
+Each of these is optional — you can provide only the parts you need.
 
 ---
 
-### 2. 🎛️ `PIDConfig`
+### `motorConfig` – Basic configuration
 
-**What it does:**  
-Holds all PID gain values for closed-loop control.
+Defines core motor parameters, including:
 
-**Key Fields:**  
-- `kP`, `kI`, `kD` – Standard PID gains (in volts per control unit).
-- `iZone` – Where the integral term is active.
-- `iMaxAccum` – Max integral voltage.
-- `tolerance` – Allowed error before considering “done.”
-
-> ℹ️ *Want to learn more about PID? See the [Controller wiki page](../Controller).*
-
----
-
-### 3. ➕ `FeedForwardConfig`
-
-**What it does:**  
-Defines feedforward parameters to improve control precision.
-
-**Key Fields:**  
-- `frictionFeedForward` – Offsets friction (volts).
-- `setpointFeedForward` – Scales with setpoint (volts/unit).
-- `simpleFeedForward` – Constant voltage (e.g., for elevators).
-- `customFeedForward` – Custom function (e.g., gravity compensation).
-
-> ℹ️ *More on feedforward? Check the [Controller wiki page](../Controller).*
+- `id`: CAN ID of the motor  
+- `inverted`: Whether motor output is inverted  (default positive direction is counter clockwise)
+- `idleMode`: the mode the motor is when not doing anything (brake or coast)
+- `controllerLocation`: The location of the pid controller (on the motor controller it self or the robo rio)
+- `gearRatio`: The ratio between the motor's rotation to the mechanisms rotation
+- `unitConversion`: The unit conversion of the motor, it's rotations will be multiplied by this value to achieve the desired units.
+- `motorType`: The type and number of motors that is connected to the motor controller (uses the DCMotor class).
 
 ---
 
-### 4. 🚦 `ConstraintsConfig`
+### `pidConfig` – PID Gains
 
-**What it does:**  
-Adds safety and correctness by limiting outputs and movement.
+Controls the motor’s closed-loop behavior:
 
-**Key Fields:**  
-- `constraintType` – `NONE`, `LIMITED`, or `CONTINUOUS`.
-- `maxValue` / `minValue` – Position limits or wraparound.
-- `maxOutput` / `minOutput` – Voltage output limits.
-- `voltageDeadband` – Ignores low outputs to prevent jitter.
+- `kp`: Proportional gain (in volts per unit of control)
+- `ki`: Integral gain (in volts per unit of control per second)
+- `kd`: Derivative gain (in volts second per unit of control)
+- `tolerance`: Acceptable error range (used for "at setpoint" checks) (unit of control)
+- `i_zone`: The error range (in units of control) within which the integral term is active
+- `i_maxAccum`: Maximum value the integral accumulator is allowed to reach (in volts)
 
----
+> Unit of control is defined by the closed loop mode (position or velocity) and the unit conversion.
+> 💡 Use `i_zone` and `i_maxAccum` to prevent integral windup in steady-state errors.
 
-### 5. 🏁 `ProfileConfig`
-
-**What it does:**  
-Enables motion profiling for smooth, controlled moves.
-
-**Key Fields:**  
-- `maximumMeasurementVelocity` – Max speed for profiling.
-- `maximumMeasurementAcceleration` – Max acceleration/jerk.
-
-> ⚠️ *Motion profiling activates only if both values are set (not infinity)!*
 
 ---
 
-### 6. 🧪 `SimulationConfig`
+### `feedForwardConfig` – Feedforward Tuning
 
-**What it does:**  
-Stores parameters for simulating motor/system behavior.
+Used when combining closed-loop control with a feedforward model:
 
-> ⚠️ **Warning:** To find some of the values here (such as `kV` and `kA`), you can use external tools like SysID.
-
-**Key Fields:**  
-- `kV` – Voltage to velocity ratio. units **MUST** be in SI Units, i.e Volts per Radians Per Second or Meters Per Second.
-- `kA` – Voltage to acceleration ratio. units **MUST** be in SI Units, i.e Volts per Radians per Second Squared or Meters Per Second Squared.
-- `momentOfInertia` – System inertia (kg·m²).
-- `positionStandardDeviation`, `velocityStandardDeviation` – Simulation noise.
-- `elevatorSimConfig`, `armSimConfig` – Extra configs for elevators/arms.
+- `simpleFeedForward`: A voltage feed forward that is always added to the motor output (volts)
+- `frictionFeedForward`: A voltage feed forward that is always added in the direction of travel (volts)
+- `setpointFeedForward`: A feed forward that is multiplied by the setpoint of the closed loop controller to get the voltage to add, usually used when using a velocity closed loop (volts per unit of control)
+- `customFeedForward`: A function that the user creates that takes the setpoint of the closed loop controller and returns the voltage to apply (input is units of control output is volts)
 
 ---
 
-### 7. 🛠️ Specific Motor Configs
+### `constraintsConfig` – Motor constraints
 
-Not all motors are the same—some handle features like current limits and external encoders in different ways. As a result, MotorUtils includes configuration options that are specific to each motor type.
+Used when the motor has hard limits, need to limits it's power output and more.
 
-For more information about configuring individual motor types, please refer to their respective wiki pages.
+- `constraintType`: The type of constraint to apply. Can be None, Limited (soft limits) or continuous (circle wrap around).
+- `maxValue`: The max value of the constraint, if using soft limits this will be the max position of the motor, if using continuous it will be the highest number it will reach before going back to the min Value (position units)
+- `minValue`: The min value of the constraint, if using soft limits this will be the min position of the motor, if using continuous it will be the smallest number it will reach before rounding back to the max value (can be negative) (position units)
+- `maxOutput`: The maximum output of the motor (in volts)
+- `minOutput`: The minimum (smallest) output of the motor (in volts) (will be negative).
+- `voltageDeadband`: The minimum absolute voltage the motor needs to apply, if the absolute value is below this value, the motor will not output any force (in volts)
 
 ---
 
-## 💡 Example Usage
+### `profileConfig` – Motion profiling
+
+This config will enable motion profiling for the motor, useful for getting smoother movement out of the motor.
+
+- `maximumMeasurementVelocity`: The maximum velocity of the control mode, this will limit the rate of change of the control mode.
+If using position control, this will be the cruise velocity of the motor (max velocity while getting to the target position).
+- `maximumMeasurementAcceleration`: The maximum acceleration of the control mode, this will limit the second order rate of change of the control mode. If using position control this will be the maximum acceleration of the motor.
+
+When using Velocity control mode, the max velocity will be acceleration and the max acceleration will be jerk.
+
+---
+
+### The `simulationConfig` is covered in the [Simulation wiki page](https://github.com/captainsoccer/BasicMotor/).
+
+
+***
+
+
+## Example: Creating a Full Configuration
+
+Here's an example of how a full configuration might be structured for a TalonFX motor:
 
 ```java
-BasicMotorConfig config = new BasicMotorConfig();
-config.motorConfig.id = 1;
-config.motorConfig.name = "Elevator Motor";
-config.motorConfig.gearRatio = 10.0;
+public static final BasicMotorConfig FLY_WHEEL_MOTOR_CONFIG = new BasicTalonFXConfig();
 
-// PID setup
-config.pidConfig.kP = 0.5;
-config.pidConfig.kI = 0.0;
-config.pidConfig.kD = 0.05;
+static {
+    var config = (BasicTalonFXConfig)FLY_WHEEL_MOTOR_CONFIG;
 
-// Feedforward
-config.feedForwardConfig.frictionFeedForward = 0.2;
+    config.motorConfig.id = 5; //The can ID of the motor
+    config.motorConfig.name = "Fly wheel"; //The name of the motor
+    config.motorConfig.gearRatio = 10; // The gear ratio of the motor to the mechanism
+    config.motorConfig.idleMode = IdleMode.COAST; // The idle mode of the motor
+    config.motorConfig.motorType = DCMotor.getFalcon500(1); // The type of motor that is used
+        
+    config.pidConfig.kP = 4; // kp of 4 volts per rotation per second
+    config.pidConfig.kD = 0.1; //kd of 0.1 volts per rotation
+    config.pidConfig.tolerance = 1; // tolerance of 1 Rotation per second
 
-// Constraints
-config.constraintsConfig.constraintType = ControllerConstrains.ConstraintType.LIMITED;
-config.constraintsConfig.maxValue = 100.0;
-config.constraintsConfig.minValue = 0.0;
-
-// Motion Profile
-config.profileConfig.maximumMeasurementVelocity = 2.0;
-config.profileConfig.maximumMeasurementAcceleration = 1.0;
+    config.feedForwardConfig.setpointFeedForward = 0.2; //The kv of the motor, 0.2 volts per rotation per second
+    config.feedForwardConfig.frictionFeedForward = 0.3; //A feedforward of 0.3 volts towards the direction of travel
+}
 ```
