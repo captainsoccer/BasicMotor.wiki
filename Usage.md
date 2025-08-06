@@ -7,7 +7,7 @@ Each motor type supported by the library — such as TalonFX, Spark MAX, and Spa
 For detailed usage and configuration instructions, see the motor-specific guides below:
 
 - [TalonFX](https://github.com/captainsoccer/BasicMotor/wiki/Usage-TalonFX)
-- [Spark MAX and Flex](SparkMAX-Usage)
+- [Spark MAX and Flex](https://github.com/captainsoccer/BasicMotor/wiki/Usage-Spark-Base)
 
 ## Configuration
 
