@@ -1,6 +1,6 @@
 # Configuration
 
-The BasicMotor configuration system allows you to customize motor behavior before initialization. Each motor type has its own configuration class (e.g., `BasicTalonFXConfig`, `BasicSparkMaxConfig`), and while they share a common base, different motors expose different configuration options based on their hardware features and supported firmware.
+The BasicMotor configuration system allows you to fully configure any motor parameter before initialize the motor. Each motor type has its own configuration class (e.g., `BasicTalonFXConfig`, `BasicSparkMaxConfig`), and while they share a common base, different motors expose different configuration options based on their hardware features and supported firmware.
 
 For example, both the Spark Max and flex and the TalonFX motor controller offer current limits configuration in their own configuration.
 
