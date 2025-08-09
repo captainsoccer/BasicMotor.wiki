@@ -14,8 +14,13 @@ BasicMotor motor = new BasicSparkFlex(
     2,                                  // CAN ID
     "Intake Motor",                     // Logging/debug name
     10.0,                               // Gear ratio
-    MotorManager.ControllerLocation.MOTOR // PID location
 );
+```
+### Configuration Constructor
+
+```java
+BasicMotorConfig config = new BasicSparkBaseConfig();
+BasicMotor motor = new BasicSparkMax(config);
 ```
 
 ## Configuration
@@ -25,6 +30,7 @@ The `BasicSparkBaseConfig` class is used to configure Spark-based motor controll
 ### Configuration Options
 
 #### `currentLimitConfig`
+
 Defines current limits based on motor conditions (free speed, or stall). The available fields are:
 > All current limits apply to the stator (output) current of the motor, not the current draw.
 
@@ -35,18 +41,41 @@ Defines current limits based on motor conditions (free speed, or stall). The ava
 
 This provides fine-grained protection — especially helpful for smaller motors like the NEO 550.
 
+#### Using the `setCurrentLimits` function
+
+```java
+CurrentLimits currentLimits = new CurrentLimitsSparkBase(
+    /* freeSpeedCurrentLimit */ 25,
+    /* stallCurrentLimit */ 50,
+    /* freeSpeedRPM */ 500,
+    /* secondaryCurrentLimit */ 60,
+);
+motor.setCurrentLimits(currentLimits);
+```
+
 ***
 ### Encoders:
 The spark base (spark max and spark flex) support connecting a quadrature encoder (relative) or an absolute encoder (pwm) directly to the motor controller. This enables the motor to run the closed loop control (PID) on the motor controller it self while using the external encoder as the measurement source.
 The most common encoder you can connect is the [Rev through bore encoder](https://www.revrobotics.com/rev-11-1271/), which supports both relative and absolute readings.
 
 #### `externalEncoderConfig`
-Used if you're connecting a **relative external encoder** directly to the motor controller. Fields include:
+Used if you're connecting a **relative external encoder** directly to the motor controller, also uses the `MotorConfig.unitConversion` field. Fields include:
 
 - `useExternalEncoder`: Whether to use an external encoder
 - `inverted`: Whether the encoder direction should be inverted (not inverted is clockwise positive)
 - `sensorToMotorRatio`: Ratio of motor turns per encoder turn (a number larger then 1 means the motor spins more)
 - `mechanismToSensorRatio`: Ratio of encoder turns per mechanism turn (a number larger then 1 means the encoder spins more)
+
+#### using the `useExternalEncoder` function
+
+```java
+motor.useExternalEncoder(
+    /* inverted */ false, 
+    /* sensorToMotorRatio */ 15,
+    /* unitConversion */ 1, // The same unit conversion as in the motorConfig section
+    /* mechanismToSensorRatio */ 1,
+);
+```
 
 ***
 
@@ -61,6 +90,17 @@ Used when connecting an **absolute encoder** directly to the motor controller
 
 This is particularly useful in systems like swerve drive, where initial orientation matters.
 
+#### using the `useAbsoluteEncoder` function
+
+```java
+motor.useAbsoluteEncoder(
+    /* inverted */ false,
+    /* zeroOffset */ 0.21,
+    /* sensorToMotorRatio */ 15,
+    /* absoluteEncoderRange */ AbsoluteEncoderRange.HALF_REVOLUTION
+);
+```
+
 ---
 
 ### Using Through-Bore Encoder with Spark Flex
@@ -73,7 +113,7 @@ If you're using a **REV Through-Bore Encoder** connected directly to a **Spark F
 This setup is **only supported on Spark Flex** (not Spark MAX), and **requires both encoder signals** to be connected to the motor controller.
 
 To enable this behavior:
-> ⚠️ If you're using this hybrid setup, you only need to fully configure the `absoluteEncoderConfig` the `externalEncoderConfig` just needs to have `useExternalEncoder = true` — no additional values are required for the external encoder.
+> ⚠️ If you're using this hybrid setup, you only need to fully configure the `absoluteEncoderConfig` the `externalEncoderConfig` just needs to have `useExternalEncoder = true` - no additional values are required for the external encoder.
 
 ```java
 BasicSparkFlexConfig config = new BasicSparkFlexConfig();
@@ -85,4 +125,15 @@ config.absoluteEncoderConfig.useAbsoluteEncoder = true;
 config.externalEncoderConfig.useExternalEncoder = true;
 
 config.absoluteEncderConfig.sensorToMotorRatio = 12.5;
+```
+
+#### using the `useExternalEncoderWithAbsoluteEncoder` function
+
+```java
+motor.useExternalEncoderWithAbsoluteEncoder(
+    /* inverted */ false,
+    /* sensorToMotorRatio */ 12.5,
+    /* zeroOffset */ 0.15,
+    /* absoluteEncoderRange */ AbsoluteEncoderRange.HALF_REVOLUTION
+);
 ```
