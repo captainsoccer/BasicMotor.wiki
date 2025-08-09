@@ -66,7 +66,7 @@ The following example projects demonstrate how to use BasicMotor in real robot s
 - **`tank_example`** – A classic tank drive robot with two sides powered by BasicMotor  
 - **`flywheel_example`** – A flywheel shooter controlled and logged via BasicMotor
 
-> Visit the [Examples](Examples) page for full code and setup instructions.
+> Visit the [Examples](https://github.com/captainsoccer/BasicMotor/wiki/Example-Projects) page for full code and setup instructions.
 
 ## Next Steps
 
