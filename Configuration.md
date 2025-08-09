@@ -24,7 +24,6 @@ Defines core motor parameters, including:
 - `id`: CAN ID of the motor  
 - `inverted`: Whether motor output is inverted  (default positive direction is counter clockwise)
 - `idleMode`: the mode the motor is when not doing anything (brake or coast)
-- `controllerLocation`: The location of the pid controller (on the motor controller it self or the robo rio)
 - `gearRatio`: The ratio between the motor's rotation to the mechanisms rotation
 - `unitConversion`: The unit conversion of the motor, it's rotations will be multiplied by this value to achieve the desired units.
 - `motorType`: The type and number of motors that is connected to the motor controller (uses the DCMotor class).
