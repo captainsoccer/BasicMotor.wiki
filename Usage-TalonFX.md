@@ -30,7 +30,7 @@ BasicTalonFX motor = new BasicTalonFX(
 ***
 
 
-### Current and Torque Control
+## Current and Torque Control
 
 When using **current control mode** or **torque control mode**, the TalonFX does not rely on a PID loop to achieve the desired current.  
 Instead, it uses **Field-Oriented Control (FOC)** to control the motor’s current directly.  
