@@ -27,6 +27,17 @@ BasicTalonFX motor = new BasicTalonFX(
 );
 ```
 
+***
+
+
+### Current and Torque Control
+
+When using **current control mode** or **torque control mode**, the TalonFX does not rely on a PID loop to achieve the desired current.  
+Instead, it uses **Field-Oriented Control (FOC)** to control the motor’s current directly.  
+This means there is **no need for PID tuning** in these modes.  
+However, using FOC for current or torque control requires the motor to be **licensed with Phoenix Pro**.
+
+
 ## Advanced Configuration
 
 For advanced use cases, `BasicTalonFXConfig` provides TalonFX-specific options such as setting the CAN bus name (for multi-bus systems like CANivore), enabling Field-Oriented Control (FOC) for precise torque control, waiting for all can bus signals, and customizing current limits.
