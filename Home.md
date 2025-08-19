@@ -1,61 +1,97 @@
 # 🛠️ BasicMotor
 > ⚠️ **This wiki is still in progress. Information may be incomplete or subject to change.**
 
-Welcome to **BasicMotor** - a lightweight, beginner-friendly Java library for working with **brushless motors** in the **FIRST Robotics Competition (FRC)**. Whether you're building a test robot or simplifying your drivetrain code, BasicMotor helps you control motors with clean, readable syntax and minimal setup.
+Welcome to **BasicMotor** – a lightweight, beginner-friendly Java library for working with **FRC motor controllers** under a single, consistent interface.  
+Whether you’re experimenting on a test bot or simplifying your drivetrain code, BasicMotor helps you control **brushed and brushless motors** with clean, readable syntax and minimal setup.
+
+---
 
 ## What is BasicMotor?
 
-`BasicMotor` is designed to simplify motor control in FRC robot code. It wraps a few of the most common **brushless motor controllers** under a unified, intuitive interface - helping teams reduce boilerplate and focus on behavior. It's great for prototyping, demos, training, and test bots, and helps teams avoid getting locked into complex vendor-specific APIs.
+`BasicMotor` is designed to reduce the complexity of motor control in FRC robot code.  
+Instead of juggling multiple vendor APIs, it provides one unified, intuitive interface that works across different motor controllers and use cases.
+
+- **Supports both brushed and brushless controllers**  
+- **Multiple vendor library versions** – choose the package that matches your setup  
+- **AdvantageKit (mandatory)** integration for automatic logging  
+- **Simulation support** for testing without hardware  
+
+It’s great for prototyping, demos, training, test bots, and production robots where readability and maintainability matter.
+
+---
 
 ## Why Use BasicMotor?
 
-- Provides a clean and consistent API that's easy to learn and teach  
-- Allows switching between TalonFX, Spark MAX, and Spark Flex with minimal code changes  
-- Automatically logs key data to [AdvantageKit](https://docs.advantagekit.org/) with no extra setup  
-- Uses multithreading for improved performance and synchronized data updates  
-- Supports simulation motors for easier testing without hardware
+- ✅ Clean, consistent API that’s easy to learn and teach  
+- ✅ Swap between CTRE and REV controllers with minimal code changes  
+- ✅ Works with **brushed or brushless motors**  
+- ✅ Logs key data automatically (AdvantageKit)  
+- ✅ Multithreaded updates for reliable performance  
+- ✅ Includes simulation motors for off-robot testing  
+
+---
 
 ## Supported Motor Controllers
 
-BasicMotor currently supports the following **brushless motor controllers**:
+BasicMotor currently supports the following motor controllers:
 
-- Talon FX (CTRE Phoenix 6)  
-- Spark MAX (REV Robotics)  
-- Spark Flex (REV Robotics)
+- **CTRE (Phoenix 6 required)**  
+  - Talon FX  
+  - Talon SRX  
+  - Victor SPX  
 
-> Support for additional brushless controllers may be added in future versions.
-> If you’d like to add support for a different motor controller, see the [Implementing Your Own Controller](Implementing-Your-Own-Controller) guide or open an issue with your request.
+- **REV Robotics (REVLib required)**  
+  - Spark MAX (brushed + brushless)  
+  - Spark Flex (brushed + brushless)  
+
+> **AdvantageKit is required for every version of BasicMotor.**  
+> Additional controllers may be added in future versions.  
+> Want to add your own? See the [Implementing Your Own Controller](Implementing-Your-Own-Controller) guide.
+
+---
 
 ## Installation
 
-Before installing **BasicMotor**, you must install the following dependencies:
+BasicMotor is distributed as **modular vendor libraries** so you can pick only what you need.  
 
-- [AdvantageKit](https://docs.advantagekit.org/getting-started/installation)  
-- [CTRE Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/docs/installation/installation-frc.html)  
-- [REVLib](https://docs.revrobotics.com/revlib/install#c++-and-java-installation)
+### Dependencies
+You must install **AdvantageKit** (mandatory) plus the vendor library corresponding to the brand of controllers you’re using:  
 
-Once those are installed, add BasicMotor using the steps below:
+- **AdvantageKit (mandatory for all versions)** → [Installation Guide](https://docs.advantagekit.org/getting-started/installation)  
+- **CTRE controllers** → [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/docs/installation/installation-frc.html)  
+- **REV controllers** → [REVLib](https://docs.revrobotics.com/revlib/install#c++-and-java-installation)  
 
-1. In **VS Code**, open the command palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) and select:
+### Adding BasicMotor
+1. In **VS Code**, open the command palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) →  
+   `WPILib: Manage Vendor Libraries → Install new library (online)`
 
-`WPILib: Manage Vendor Libraries → Install new library (online)`
+2. Paste one of the following URLs, depending on the module you want:  
 
+   - **Core (advanced users only – minimal API, requires custom setup):**  
+     ```
+     https://captainsoccer.github.io/BasicMotor/BasicMotor-Core.json
+     ```
+   - **REV controllers only:**  
+     ```
+     https://captainsoccer.github.io/BasicMotor/BasicMotor-Rev.json
+     ```
+   - **CTRE controllers only:**  
+     ```
+     https://captainsoccer.github.io/BasicMotor/BasicMotor-Ctre-Full.json
+     ```
+   - **Full package (all supported controllers):**  
+     ```
+     https://captainsoccer.github.io/BasicMotor/BasicMotor-Full.json
+     ```
 
-2. Paste this URL into the dialog:
-
-`https://captainsoccer.github.io/BasicMotor/BasicMotor.json`
-
-
-3. Click OK. The library will be added to your project and automatically managed by Gradle.
-
-4. Add the following code to your `robotPeriodic()` In Robot.java:
-```java
- @Override
-  public void robotPeriodic() {
-    CommandScheduler.getInstance().run();
-    MotorManager.getInstance().periodic();
-  }
-```
+3. Add the following to your `Robot.java` to keep motors updated:
+   ```java
+   @Override
+   public void robotPeriodic() {
+     CommandScheduler.getInstance().run();
+     MotorManager.getInstance().periodic(); // must run AFTER CommandScheduler
+   }
+   ```
 > The motor manger should be run after the command scheduler, not before.
 
 ## Example Projects
